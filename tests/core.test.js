@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ID, PALETTE, CLASSIFICATIONS, resolve, validateConfig, ringPatch, structuredValues,
-  sceneTargets, electedGM } from "../scripts/core.js";
+  sceneTargets, electedGM, versionAtLeast, unsupportedReason, MIN_SYSTEM_VERSION } from "../scripts/core.js";
 import { createController } from "../scripts/controller.js";
 
 const config = (overrides = {}) => ({ palette: { ...PALETTE }, rules: [], fallback: "unchanged", ...overrides });
@@ -182,4 +182,19 @@ test("inactive or incompatible renderer refuses all appearance writes while allo
   const f = fixture({ ready: false }); await f.controller.syncActor(f.sample);
   f.linked.updateSource = () => assert.fail("must not mutate source before renderer ready");
   f.controller.preCreateToken(f.linked); assert.equal(f.writes.length, 0);
+});
+test("the supported system is a minimum, not one exact release", () => {
+  const world = (systemVersion, extra = {}) => ({ systemId: "sf2e", systemVersion, generation: 14, ...extra });
+  assert.equal(MIN_SYSTEM_VERSION, "1.6.1");
+  for (const version of ["1.6.1", "1.6.2", "1.7.0", "1.7.2", "1.10.0", "2.0.0"]) {
+    assert.equal(unsupportedReason(world(version)), null, version);
+  }
+  for (const version of ["1.6.0", "1.5.9", "0.9", "", undefined, "next"]) {
+    assert.match(unsupportedReason(world(version)), /sf2e 1\.6\.1 or later/, String(version));
+  }
+  assert.match(unsupportedReason(world("1.7.2", { systemId: "pf2e" })), /sf2e/);
+  assert.match(unsupportedReason(world("1.7.2", { generation: 13 })), /v14/);
+  assert.equal(versionAtLeast("1.10.0", "1.9.9"), true);
+  assert.equal(versionAtLeast("1.7", "1.7.0"), true);
+  assert.equal(versionAtLeast("1.7.2-beta1", "1.7.2"), true);
 });

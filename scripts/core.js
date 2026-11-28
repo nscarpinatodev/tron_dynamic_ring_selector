@@ -15,6 +15,36 @@ export const PALETTE = Object.freeze({
   iso: "#ffffff", military: "#48ed69", outland: "#25dfcf", utility: "#b16bff"
 });
 const has = (object, key) => Object.hasOwn(object, key);
+
+/**
+ * The oldest sf2e release this build was written against. Later releases are
+ * accepted: nothing here depends on the system's version number, only on the
+ * structures it reads (system.traits.value, and system.slug on ancestry and
+ * background items), and the renderer checks the loaded core ring shader
+ * itself before registering. Pinning to one exact release meant every system
+ * update switched the module off.
+ */
+export const MIN_SYSTEM_VERSION = "1.6.1";
+
+/** Compare dotted numeric versions; anything after the numbers is ignored. */
+export function versionAtLeast(version, minimum) {
+  const parts = value => (String(value ?? "").match(/^\d+(?:\.\d+)*/)?.[0] ?? "").split(".").map(Number);
+  const a = parts(version);
+  const b = parts(minimum);
+  if (!String(version ?? "").match(/^\d/)) return false;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const x = a[i] ?? 0;
+    const y = b[i] ?? 0;
+    if (x !== y) return x > y;
+  }
+  return true;
+}
+
+/** Why this world cannot run the integration, or null when it can. */
+export function unsupportedReason({ systemId, systemVersion, generation }) {
+  if (systemId === "sf2e" && generation === 14 && versionAtLeast(systemVersion, MIN_SYSTEM_VERSION)) return null;
+  return `This build targets Foundry v14 with sf2e ${MIN_SYSTEM_VERSION} or later.`;
+}
 export const isClassification = value => typeof value === "string" && has(CLASSIFICATIONS, value);
 export const flagsOf = document => document?.flags?.[ID] ?? {};
 const SOURCES = ["ancestry.slug", "background.slug", "traits"];
@@ -38,7 +68,7 @@ export function validateConfig(config) {
   return config;
 }
 
-/** SF2e 1.6.1: build items use system.slug; both creature types have system.traits.value. */
+/** SF2e 1.6.1 onward: build items use system.slug; both creature types have system.traits.value. */
 export function structuredValues(actor, source) {
   if (!["character", "npc"].includes(actor?.type)) return [];
   if (source === "traits") return (actor.system?.traits?.value ?? []).filter(v => typeof v === "string");

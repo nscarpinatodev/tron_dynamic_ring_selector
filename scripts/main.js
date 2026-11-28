@@ -1,5 +1,5 @@
 import {
-  ID, CLASSIFICATIONS, PALETTE, flagsOf, validateConfig, resolve, orderedRules, isClassification
+  ID, CLASSIFICATIONS, PALETTE, flagsOf, validateConfig, resolve, orderedRules, isClassification, unsupportedReason
 } from "./core.js";
 import { createController } from "./controller.js";
 import { installRing, renderingStatus } from "./renderer.js";
@@ -146,8 +146,10 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", () => {
-  if (game.system.id !== "sf2e" || game.system.version !== "1.6.1" || game.release.generation !== 14) {
-    ui.notifications.warn("TRON Identity Rings targets Foundry v14 / sf2e 1.6.1 only. Integration disabled."); return;
+  const unsupported = unsupportedReason({ systemId: game.system.id, systemVersion: game.system.version,
+    generation: game.release.generation });
+  if (unsupported) {
+    ui.notifications.warn(`TRON Identity Rings: ${unsupported} Integration disabled.`); return;
   }
   controller = createController({ game, config: policy, renderReady: () => renderingStatus.ready, onError: error });
   game.modules.get(ID).api = Object.freeze({

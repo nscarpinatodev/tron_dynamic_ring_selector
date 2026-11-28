@@ -28,7 +28,7 @@ test("native registration uses a private subclass, preserves mesh getters, and n
   globalThis.Hooks = { on: (name, callback) => handlers.set(name, callback), once: () => {} };
   globalThis.CONFIG = { Token: { ring: { id: "another-package" } } };
   globalThis.canvas = { photosensitiveMode: false };
-  globalThis.game = { system: { id: "sf2e", version: "1.6.1" }, release: { generation: 14 },
+  globalThis.game = { system: { id: "sf2e", version: "1.7.2" }, release: { generation: 14 },
     time: { serverTime: 1500 }, settings: { get: (_id, key) => ({ animation: true, period: 3, intensity: 0.45 })[key] } };
   globalThis.foundry = { canvas: { placeables: { tokens: {
     DynamicRingData: class { constructor(data) { Object.assign(this, data); } },

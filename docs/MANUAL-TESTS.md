@@ -1,6 +1,6 @@
 # Focused Foundry validation checklist
 
-Not run: no Foundry runtime was available. Use a disposable v14 / sf2e 1.6.1 world.
+Not run: no Foundry runtime was available. Use a disposable v14 / sf2e 1.6.1+ world.
 Keep a world backup. These checks validate the provided renderer inside Foundry.
 
 ## Controls and classification

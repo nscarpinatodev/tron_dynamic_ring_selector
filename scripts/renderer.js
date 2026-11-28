@@ -1,4 +1,4 @@
-import { ID, flagsOf, resolve } from "./core.js";
+import { ID, flagsOf, resolve, unsupportedReason } from "./core.js";
 import { buildFragment, pulseGain, MANAGED, ANIMATED } from "./shader.js";
 
 let registered = false;
@@ -17,9 +17,9 @@ export const renderingStatus = Object.freeze({
 export function installRing({ policy, report }) {
   Hooks.on("initializeDynamicTokenRingConfig", configuration => {
     try {
-      if (game.system.id !== "sf2e" || game.system.version !== "1.6.1" || game.release.generation !== 14) {
-        throw new Error("This build targets Foundry v14 / sf2e 1.6.1 only.");
-      }
+      const unsupported = unsupportedReason({ systemId: game.system.id, systemVersion: game.system.version,
+        generation: game.release.generation });
+      if (unsupported) throw new Error(unsupported);
       const D = foundry.canvas.placeables.tokens.DynamicRingData;
       const Core = foundry.canvas.rendering.shaders.TokenRingSamplerShader;
       const effects = foundry.canvas.placeables.tokens.TokenRing.effects;

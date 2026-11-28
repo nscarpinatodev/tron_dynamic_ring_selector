@@ -14,7 +14,11 @@ assert re.fullmatch(r'\d+\.\d+\.\d+-rc\.\d+', version)
 assert json.loads((root / 'package.json').read_text())['version'] == version
 assert 'verified' not in manifest['compatibility']
 assert manifest['relationships']['systems'][0]['id'] == 'sf2e'
-assert manifest['relationships']['systems'][0]['compatibility']['maximum'] == '1.6.1'
+system = manifest['relationships']['systems'][0]['compatibility']
+assert system['minimum'] == '1.6.1'
+# No ceiling: an exact-version pin made Foundry refuse to enable the module after
+# every system update. The loaded shader is checked at runtime instead.
+assert 'maximum' not in system
 dist = root / 'dist'
 archive_path = dist / f'tron-identity-rings-{version}.zip'
 assert archive_path.read_bytes() == (dist / 'tron-identity-rings.zip').read_bytes()

@@ -1,11 +1,11 @@
 # TRON Identity Rings
 
-**Testing release: 0.1.0-rc.3.** This is the third 0.1 release candidate, intended
-for a disposable test world. Read the [RC3 testing notes](docs/RELEASE-0.1.0-rc.3.md)
+**Testing release: 0.1.0-rc.4.** This is the fourth 0.1 release candidate, intended
+for a disposable test world. Read the [RC4 testing notes](docs/RELEASE-0.1.0-rc.4.md)
 before installing. It is not a verified stable release.
 
 Native Dynamic Token Ring style and campaign classifications for **Foundry v14**
-with **Starfinder Second Edition `sf2e` 1.6.1**. No additional module dependencies.
+with **Starfinder Second Edition `sf2e` 1.6.1 or later**. No additional module dependencies.
 
 **In-game integration has not been tested.** Policy/controller tests and a standalone
 WebGL2 test of the custom ring function are provided. The manifest deliberately has
@@ -27,9 +27,9 @@ Back up the world first; this does not require deleting the world.
 
 ## Manual installation
 
-1. Extract `tron-identity-rings-0.1.0-rc.3.zip` into Foundry's user-data `Data/modules` folder,
+1. Extract `tron-identity-rings-0.1.0-rc.4.zip` into Foundry's user-data `Data/modules` folder,
    resulting in `Data/modules/tron-identity-rings/module.json`.
-2. Enable **TRON Identity Rings** in a v14 / `sf2e` 1.6.1 test world.
+2. Enable **TRON Identity Rings** in a v14 / `sf2e` 1.6.1+ test world.
 3. In core world settings, choose **TRON Identity Rings** as the Dynamic Token Ring
    style. Reload if core settings request it. Activation does not select the style
    or migrate existing actors/tokens.

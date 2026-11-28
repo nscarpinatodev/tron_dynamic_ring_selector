@@ -1,8 +1,8 @@
 {
   "id": "tron-identity-rings",
-  "title": "TRON Identity Rings \u2014 0.1 RC3",
+  "title": "TRON Identity Rings \u2014 0.1 RC4",
   "description": "Native TRON identity-disc style with illumination-only pulse and explicit, rule-based actor classifications. Foundry canvas integration requires manual validation; not marked verified.",
-  "version": "0.1.0-rc.3",
+  "version": "0.1.0-rc.4",
   "compatibility": {
     "minimum": "14.361",
     "maximum": "14"
@@ -14,7 +14,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "1.6.1",
-          "maximum": "1.6.1"
+          "verified": "1.7.2"
         }
       }
     ]
@@ -39,5 +39,5 @@
   ],
   "url": "https://github.com/nscarpinatodev/tron_dynamic_ring_selector",
   "manifest": "https://raw.githubusercontent.com/nscarpinatodev/tron_dynamic_ring_selector/main/module.json",
-  "download": "https://github.com/nscarpinatodev/tron_dynamic_ring_selector/raw/refs/tags/v0.1.0-rc.3/dist/tron-identity-rings-0.1.0-rc.3.zip"
+  "download": "https://github.com/nscarpinatodev/tron_dynamic_ring_selector/raw/refs/tags/v0.1.0-rc.4/dist/tron-identity-rings-0.1.0-rc.4.zip"
 }
