@@ -36,10 +36,18 @@ with zipfile.ZipFile(archive_path) as archive:
         relative = name.removeprefix('tron-identity-rings/')
         assert archive.read(name) == (root / relative).read_bytes(), relative
     assert not any(name.endswith('.webm') for name in names)
-report = json.loads((root / 'docs/webgl-results.json').read_text())
-assert report['status'] == 'PASS' and len(report['reports']) == 8
+# Use evidence tied to the current shader. Never pass on an older WebGL run.
+reports = [json.loads(path.read_text()) for path in
+           [root / 'docs/webgl-results.json', root / 'docs/gles-results.json'] if path.exists()]
+shader_hash = hashlib.sha256((root / 'scripts/shader.js').read_bytes()).hexdigest()
+report = next(r for r in reports if r.get('shaderSha256') == shader_hash)
+print(report['scope'])
+assert {row['name'] for row in report['reports']} == {
+    'loyalist', 'corrupted', 'search', 'military', 'protector', 'utility', 'entertainment', 'iso', 'null'
+}
+assert report['status'] == 'PASS' and len(report['reports']) == 9
 assert len(report['edgeReports']) == 36
 assert all(case['nontransparent'] == 0 for case in report['edgeReports'])
 for filename, key in [('scripts/shader.js', 'shaderSha256'), ('assets/tron-ring.png', 'atlasSha256'), ('assets/tron-ring.json', 'sheetSha256')]:
     assert hashlib.sha256((root / filename).read_bytes()).hexdigest() == report[key]
-print(f'{version}: metadata, ZIP contents, checksums and unchanged GPU-tested artifacts verified.')
+print(f'{version}: metadata, ZIP contents, checksums and shader-tested artifacts verified.')

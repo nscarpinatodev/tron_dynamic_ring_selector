@@ -18,10 +18,16 @@ Keep a world backup. These checks validate the provided renderer inside Foundry.
   order; preview lists both matches. Explicit token and actor choices win over rules.
 - Test exact ancestry/background slugs on PCs, traits on PCs/NPCs, missing/null
   slug, and an NPC with only biography text. Text/name/disposition must not match.
-- Swap military/outland colors and inspect the preview. Invalid JSON, invalid
+- Swap utility/entertainment colors and inspect the preview. Invalid JSON, invalid
   colors, unknown sources, and invalid priorities must not save.
 - Bulk preview itself writes nothing. No rows start selected. Actor template
   rows write actor flags; scene rows write token overrides only. Cancel writes nothing.
+
+- Open a saved RC4 policy. Check the old outland actor and token overrides show
+  green, utilities show indigo, and explicit custom colors survive. Test a User
+  in white beside a blue User-created program and an orange CLU beside red loyalists.
+- Inspect black on both bright and dark scenes. Only the slim silver edges should
+  brighten and dim appreciably. Compare violet and indigo at a 64 px token size.
 
 ## Document synchronization
 
@@ -46,7 +52,7 @@ Keep a world backup. These checks validate the provided renderer inside Foundry.
 
 - Style appears in native core ring settings. Enabling the module does not select
   it or replace another package's style. Select TRON manually and reload as needed.
-- Check all eight colors, tiny/medium/large/huge token sizes, transparent portraits,
+- Check all nine colors, tiny/medium/large/huge token sizes, transparent portraits,
   ordinary portraits, tokens overlapping, and multiple tokens on different clients.
 - Compare against original PNGs: graphite housing, concentric illuminated rails,
   cardinal lights, edges and transparent gaps retain the design.
