@@ -39,5 +39,5 @@
   ],
   "url": "https://github.com/nscarpinatodev/tron_dynamic_ring_selector",
   "manifest": "https://raw.githubusercontent.com/nscarpinatodev/tron_dynamic_ring_selector/main/module.json",
-  "download": "https://github.com/nscarpinatodev/tron_dynamic_ring_selector/raw/refs/tags/v0.1.0-rc.5/dist/tron-identity-rings-0.1.0-rc.5.zip"
+  "download": "https://raw.githubusercontent.com/nscarpinatodev/tron_dynamic_ring_selector/refs/heads/v0.1.0-rc.5-release/dist/tron-identity-rings-0.1.0-rc.5.zip"
 }

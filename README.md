@@ -13,7 +13,9 @@ no `verified` version. Use a test world and the [manual checklist](docs/MANUAL-T
 
 ## Installation through Foundry
 
-For the RC5 preview use the manual ZIP below. The public update channel continues to serve the last published version until RC5 is released.
+If you already use the testing channel, open **Add-on Modules** in Foundry Setup
+and update **TRON Identity Rings**. For existing tokens, see the
+[upgrade steps](docs/RELEASE-0.1.0-rc.5.md#upgrading-existing-worlds).
 
 In Foundry Setup, open **Add-on Modules → Install Module** and paste this into
 **Manifest URL**:
@@ -38,9 +40,9 @@ Back up the world first; this does not require deleting the world.
 4. Open a PC/NPC sheet and use **TRON Classification** in its header. Set a
    classification; then place a token. Use the GM bulk preview for existing tokens.
 
-The `manifest` URL tracks the testing channel on main. The `download` URL targets
-the ZIP committed to its exact release tag, so installation works independently
-of when GitHub Actions creates a Releases entry. Release assets contain the same ZIP.
+The `manifest` URL tracks the testing channel on main. RC5 downloads its ZIP
+from the dedicated `v0.1.0-rc.5-release` branch. Keep that branch unchanged
+so installations continue to receive the tested archive.
 The system release declares Foundry minimum 14.361 / verified 14.369 / maximum 14;
 those are **system declarations**, not this module's runtime verification.
 
