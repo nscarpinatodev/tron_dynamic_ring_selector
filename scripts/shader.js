@@ -37,7 +37,16 @@ vec4 colorizeTokenRing(in vec4 tronRing, in float tronDist) {
   float gain = ((vStates & ${ANIMATED}U) != 0U) ? tronGain : 1.0;
   vec3 neutral = vec3(min(base.r, min(base.g, base.b)));
   vec3 housing = mix(base, neutral, step(0.001, lightMask)) * (1.0 - lightMask);
-  vec3 light = vRingColor * luminance * lightMask * gain;
+  // Retain the hot cores of the source rails. Make an achromatic, near-black
+  // tint legible with two narrow silver edges around a dark center. This also
+  // works for custom palettes without spending another core state bit.
+  float hot = smoothstep(0.10, 0.90, base.r);
+  vec3 emission = mix(vRingColor, vec3(1.0), 0.65 * hot) * luminance;
+  if (max(vRingColor.r, max(vRingColor.g, vRingColor.b)) < 0.05) {
+    float edge = smoothstep(0.40, 0.63, luminance) * (1.0 - smoothstep(0.72, 0.98, luminance));
+    emission = mix(vRingColor, vec3(0.95), edge);
+  }
+  vec3 light = emission * lightMask * gain;
   return vec4(housing + light, 1.0) * tronRing.a;
 }
 `;

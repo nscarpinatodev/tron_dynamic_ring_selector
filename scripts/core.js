@@ -1,19 +1,23 @@
 /** Pure policy: no Foundry globals, document mutations, text inference, or rendering. */
 export const ID = "tron-identity-rings";
 export const CLASSIFICATIONS = Object.freeze({
-  protector: "User-loyal / protector",
-  loyalist: "Rogue-authority loyalist",
-  search: "Search program / hacker / architect",
-  corrupted: "Corrupted / repurposed program",
-  iso: "ISO",
-  military: "Military / defense",
-  outland: "Outland / healthcare",
-  utility: "Utility / information handler"
+  loyalist: "Red — CLU / MCP loyalists",
+  corrupted: "Orange — CLU himself / reprogrammed programs",
+  search: "Yellow — Search engines / researchers / hackers / administrators",
+  military: "Green — Military / medical / technical programs",
+  protector: "Blue — Default User-created / User-loyal programs",
+  utility: "Indigo — System utilities / data pushers",
+  entertainment: "Violet — Art / entertainment",
+  iso: "White — ISOs / Users",
+  null: "Black — Nulls / zombie programs"
 });
 export const PALETTE = Object.freeze({
-  protector: "#28aaff", loyalist: "#ff3038", search: "#ffe43b", corrupted: "#ff8b26",
-  iso: "#ffffff", military: "#48ed69", outland: "#25dfcf", utility: "#b16bff"
+  loyalist: "#ff3038", corrupted: "#ff8b26", search: "#ffe43b", military: "#48ed69",
+  protector: "#28aaff", utility: "#503aff", entertainment: "#c643ff", iso: "#ffffff", null: "#080808"
 });
+// The old teal option included healthcare. Keep old document flags readable
+// without mutating imported actors, synthetic actors or per-token overrides.
+export const canonical = key => key === "outland" ? "military" : key;
 const has = (object, key) => Object.hasOwn(object, key);
 
 /**
@@ -49,7 +53,23 @@ export const isClassification = value => typeof value === "string" && has(CLASSI
 export const flagsOf = document => document?.flags?.[ID] ?? {};
 const SOURCES = ["ancestry.slug", "background.slug", "traits"];
 
+// Only normalize saved RC1–4 policies. New edits still go through strict validation.
+// Foundry may merge new defaults into saved settings before returning the object.
+export function readPolicy(config) {
+  if (!config?.palette || !has(config.palette, "outland")) return validateConfig(config);
+  const { outland, ...kept } = config.palette;
+  const palette = { ...PALETTE, ...kept };
+  if (palette.utility?.toLowerCase() === "#b16bff") palette.utility = PALETTE.utility;
+  // RC4 explicitly recommended a green/teal swap. Retire its teal default too.
+  if (palette.military?.toLowerCase() === "#25dfcf") palette.military = PALETTE.military;
+  const rules = Array.isArray(config.rules)
+    ? config.rules.map(rule => ({ ...rule, classification: canonical(rule?.classification) }))
+    : config.rules;
+  return validateConfig({ ...config, palette, rules, fallback: canonical(config.fallback) });
+}
+
 export function validateConfig(config) {
+  if (config?.palette && has(config.palette, "outland")) throw new Error("The outland key was retired. Use military for green.");
   if (!config || !Array.isArray(config.rules)) throw new Error("Rules must be an array.");
   if (config.rules.length > 200) throw new Error("At most 200 automatic rules are supported.");
   if (config.fallback !== "unchanged" && !isClassification(config.fallback)) throw new Error("Invalid fallback.");
@@ -86,8 +106,8 @@ export function orderedRules(rules) {
 export function resolve(actor, token, config) {
   const unchanged = (source, reason) => ({ managed: false, classification: null, source, reason, matches: [] });
   if (!["character", "npc"].includes(actor?.type)) return unchanged("unsupported", "Only PCs and NPCs are supported.");
-  const tokenChoice = flagsOf(token).classification ?? "inherit";
-  const actorChoice = flagsOf(actor).classification ?? "automatic";
+  const tokenChoice = canonical(flagsOf(token).classification ?? "inherit");
+  const actorChoice = canonical(flagsOf(actor).classification ?? "automatic");
   const chosen = (classification, source, matches = []) => ({
     managed: true, classification, color: config.palette[classification], source, matches
   });

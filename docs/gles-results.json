@@ -1,0 +1,317 @@
+{
+  "status": "PASS",
+  "scope": "Isolated GLSL ES 3.00 ring function, Mesa OpenGL ES 3.2 llvmpipe. No browser or Foundry runtime.",
+  "reports": [
+    {
+      "name": "loyalist",
+      "darkUnmaskedPixels": 237844,
+      "lightPixels": 185057,
+      "troughPeakRatio": 0.54993
+    },
+    {
+      "name": "corrupted",
+      "darkUnmaskedPixels": 237844,
+      "lightPixels": 185057,
+      "troughPeakRatio": 0.550026
+    },
+    {
+      "name": "search",
+      "darkUnmaskedPixels": 237844,
+      "lightPixels": 185057,
+      "troughPeakRatio": 0.549932
+    },
+    {
+      "name": "military",
+      "darkUnmaskedPixels": 237844,
+      "lightPixels": 185057,
+      "troughPeakRatio": 0.550129
+    },
+    {
+      "name": "protector",
+      "darkUnmaskedPixels": 237844,
+      "lightPixels": 185057,
+      "troughPeakRatio": 0.550062
+    },
+    {
+      "name": "utility",
+      "darkUnmaskedPixels": 237844,
+      "lightPixels": 185057,
+      "troughPeakRatio": 0.549821
+    },
+    {
+      "name": "entertainment",
+      "darkUnmaskedPixels": 237844,
+      "lightPixels": 185057,
+      "troughPeakRatio": 0.549927
+    },
+    {
+      "name": "iso",
+      "darkUnmaskedPixels": 237844,
+      "lightPixels": 185057,
+      "troughPeakRatio": 0.549943
+    },
+    {
+      "name": "null",
+      "darkUnmaskedPixels": 237844,
+      "lightPixels": 185057,
+      "troughPeakRatio": 0.544714
+    }
+  ],
+  "edgeReports": [
+    {
+      "filter": "linear",
+      "size": 64,
+      "state": 0,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 64,
+      "state": 0,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 64,
+      "state": 64,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 64,
+      "state": 64,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 64,
+      "state": 192,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 64,
+      "state": 192,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 128,
+      "state": 0,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 128,
+      "state": 0,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 128,
+      "state": 64,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 128,
+      "state": 64,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 128,
+      "state": 192,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 128,
+      "state": 192,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 256,
+      "state": 0,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 256,
+      "state": 0,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 256,
+      "state": 64,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 256,
+      "state": 64,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 256,
+      "state": 192,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "linear",
+      "size": 256,
+      "state": 192,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 64,
+      "state": 0,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 64,
+      "state": 0,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 64,
+      "state": 64,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 64,
+      "state": 64,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 64,
+      "state": 192,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 64,
+      "state": 192,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 128,
+      "state": 0,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 128,
+      "state": 0,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 128,
+      "state": 64,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 128,
+      "state": 64,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 128,
+      "state": 192,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 128,
+      "state": 192,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 256,
+      "state": 0,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 256,
+      "state": 0,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 256,
+      "state": 64,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 256,
+      "state": 64,
+      "background": true,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 256,
+      "state": 192,
+      "background": false,
+      "nontransparent": 0
+    },
+    {
+      "filter": "mipmap",
+      "size": 256,
+      "state": 192,
+      "background": true,
+      "nontransparent": 0
+    }
+  ],
+  "shaderSha256": "49d15184435e29bad0dd2cf2b1d51a1b09270c3b544787005834011799f8adf5",
+  "atlasSha256": "3c43d4ef73bbefb48687d49155d848c7e6a3ed5ecdafec86b303ba276a76828e",
+  "sheetSha256": "a674fd1983863236f02bb7b76858a4b00f81106bbd84eb054230cd31f26bff75"
+}

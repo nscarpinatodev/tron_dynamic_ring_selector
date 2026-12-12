@@ -1,5 +1,5 @@
 import {
-  ID, CLASSIFICATIONS, PALETTE, flagsOf, validateConfig, resolve, orderedRules, isClassification, unsupportedReason
+  ID, CLASSIFICATIONS, PALETTE, canonical, readPolicy, flagsOf, validateConfig, resolve, orderedRules, isClassification, unsupportedReason
 } from "./core.js";
 import { createController } from "./controller.js";
 import { installRing, renderingStatus } from "./renderer.js";
@@ -8,7 +8,7 @@ const escape = value => String(value ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const t = key => game.i18n.localize(`TRON.${key}`);
 const defaults = () => ({ palette: { ...PALETTE }, rules: [], fallback: "unchanged" });
-const policy = () => validateConfig(game.settings.get(ID, "policy"));
+const policy = () => readPolicy(game.settings.get(ID, "policy"));
 const error = problem => {
   console.error(`${ID} |`, problem);
   ui.notifications.error(`TRON Identity Rings: ${problem.message ?? problem}`);
@@ -19,9 +19,13 @@ let controller;
 
 function choices(current, token = false) {
   const entries = token ? { inherit: "Inherit actor classification" } : { automatic: "Automatic (configured rules)" };
-  Object.assign(entries, CLASSIFICATIONS, { unmanaged: "Unmanaged — leave appearance unchanged" });
+  const palette = policy().palette;
+  for (const [key, label] of Object.entries(CLASSIFICATIONS)) {
+    entries[key] = palette[key].toLowerCase() === PALETTE[key] ? label : label.replace(/^.*? — /, palette[key] + " — ");
+  }
+  Object.assign(entries, { unmanaged: "Unmanaged — leave appearance unchanged" });
   return Object.entries(entries).map(([value, label]) =>
-    `<option value="${value}"${value === current ? " selected" : ""}>${escape(label)}</option>`).join("");
+    `<option value="${value}"${value === canonical(current) ? " selected" : ""}>${escape(label)}</option>`).join("");
 }
 
 async function editClassification(document, token = false) {
@@ -57,7 +61,7 @@ async function editPolicy() {
         <p>Sources: <code>ancestry.slug</code>, <code>background.slug</code> (PC embedded items), <code>traits</code> (PC/NPC).
         actorType: <code>character</code>, <code>npc</code>, or <code>any</code>.</p>
         <p>Each rule: label, priority (number), source, value (exact slug/trait), classification, actorType; optional enabled: false.
-        Fallback: unchanged or a classification key. Palette keys remain stable; swap military/outland colors here.</p>
+        Fallback: unchanged or a classification key. Use military for medical and technical programs. The old outland key now resolves to military. Black uses a silver rim for contrast.</p>
         <ol>${priorityList || "<li>No automatic rules. Use explicit classifications and reusable actor templates.</li>"}</ol>
         <textarea name="policy" rows="22" spellcheck="false" aria-label="TRON classification configuration">${escape(JSON.stringify(current, null, 2))}</textarea>
         <p>Saving rules changes future resolution. Use the bulk preview to review existing actors and tokens before applying.</p></div>`,

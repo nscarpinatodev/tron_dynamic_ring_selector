@@ -1,7 +1,7 @@
 # Native ring artwork
 
 Generated from the user's `TRON-Identity-Disc-Rings.zip`. No uploaded scripts were
-executed. The eight PNG members were inspected and hashed in `inventory.json`.
+executed. The eight original PNG members were inspected and hashed in `inventory.json`.
 
 - `tron-ring.png`: 4096×2048 lossless shared atlas. First 1254×1254 frame is the
   unchanged blue source, including its original RGBA bytes. Second frame is the
@@ -15,7 +15,7 @@ executed. The eight PNG members were inspected and hashed in `inventory.json`.
   fully transparent source pixels have exactly zero mask.
 
 The shared blue design supplies the graphite housing, concentric rails and cardinal
-details for all eight palette colors. This is not eight baked color/video variants.
+details for all nine palette colors. RC5 uses the original atlas and renders the new colors at runtime.
 The shader neutralizes blue chroma only where the light mask is nonzero and applies
 the configured hue there. The dark housing remains the unchanged source. The mask
 is derived heuristically and should be visually reviewed in Foundry at all token sizes.

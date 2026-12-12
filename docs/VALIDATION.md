@@ -1,4 +1,12 @@
-# Validation evidence
+# RC5 validation
+
+34 Node tests, four Python manifest tests and all five runtime syntax checks passed.
+The nine-color GLSL function was tested in isolation against the original atlas
+with Mesa OpenGL ES 3.2 (llvmpipe). See gles-results.json. All 36 edge cases
+passed. Chromium could not run here, so the retained webgl-results.json records
+the earlier shader only. The in-world checklist remains outstanding.
+
+# Historical validation evidence for the original palette
 
 Target source: official `sf2e-1.6.1` release, system ID `sf2e`, commit
 `28d9d156f252d084371d994dc359509b49eadf18`. No installed system or licensed Foundry

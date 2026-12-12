@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ID, PALETTE, CLASSIFICATIONS, resolve, validateConfig, ringPatch, structuredValues,
+import { readPolicy, ID, PALETTE, CLASSIFICATIONS, resolve, validateConfig, ringPatch, structuredValues,
   sceneTargets, electedGM, versionAtLeast, unsupportedReason, MIN_SYSTEM_VERSION } from "../scripts/core.js";
 import { createController } from "../scripts/controller.js";
 
@@ -16,13 +16,13 @@ const rule = (classification = "search", priority = 1, extra = {}) => ({
   label: `${classification} rule`, source: "background.slug", value: "hacker", classification, priority, actorType: "any", ...extra
 });
 
-test("eight classifications have independently configurable colors", () => {
-  assert.equal(Object.keys(CLASSIFICATIONS).length, 8);
+test("nine classifications have independently configurable colors", () => {
+  assert.equal(Object.keys(CLASSIFICATIONS).length, 9);
   for (const classification of Object.keys(CLASSIFICATIONS)) {
     assert.equal(resolve(actor(classification), token(), config()).color, PALETTE[classification]);
   }
-  const swapped = config({ palette: { ...PALETTE, military: PALETTE.outland, outland: PALETTE.military } });
-  assert.equal(resolve(actor("military"), token(), swapped).color, PALETTE.outland);
+  const swapped = config({ palette: { ...PALETTE, military: PALETTE.entertainment, entertainment: PALETTE.military } });
+  assert.equal(resolve(actor("military"), token(), swapped).color, PALETTE.entertainment);
 });
 test("explicit token classification wins even over actor opt-out", () => {
   assert.equal(resolve(actor("unmanaged"), token("iso"), config()).classification, "iso");
@@ -197,4 +197,34 @@ test("the supported system is a minimum, not one exact release", () => {
   assert.equal(versionAtLeast("1.10.0", "1.9.9"), true);
   assert.equal(versionAtLeast("1.7", "1.7.0"), true);
   assert.equal(versionAtLeast("1.7.2-beta1", "1.7.2"), true);
+});
+
+test("RC4 templates, overrides and rules migrate without touching original settings", () => {
+  const legacy = config({palette: { ...PALETTE, outland: "#25dfcf", utility: "#b16bff", protector: "#113355" },
+    rules: [rule("outland")], fallback: "outland" });
+  delete legacy.palette.entertainment;
+  delete legacy.palette.null;
+  const old = structuredClone(legacy);
+  const policy = readPolicy(legacy);
+  assert.deepEqual(legacy, old);
+  assert.equal(policy.palette.protector, "#113355");
+  assert.equal(policy.palette.utility, "#503aff");
+  assert.equal(policy.palette.entertainment, "#c643ff");
+  assert.equal(policy.palette.null, "#080808");
+  assert.equal(policy.fallback, "military");
+  for (const [a,t] of [[actor(),token()], [actor("outland"),token()], [actor("iso"),token("outland")]]) {
+    assert.equal(resolve(a, t, policy).color, "#48ed69");
+  }
+  assert.deepEqual(readPolicy(policy), policy);
+  legacy.palette.utility = "#998877";
+  legacy.palette.military = "#25dfcf";
+  assert.equal(readPolicy(legacy).palette.utility, "#998877");
+  assert.equal(readPolicy(legacy).palette.military, "#48ed69");
+});
+test("CLU and loyalists, programs and Users, utilities and performers stay distinct", () => {
+  const colors = ["loyalist","corrupted","search","military","protector","utility","entertainment","iso","null"]
+    .map(key => resolve(actor(key), token(), config()).color);
+  assert.deepEqual(colors, ["#ff3038","#ff8b26","#ffe43b","#48ed69","#28aaff","#503aff","#c643ff","#ffffff","#080808"]);
+  assert.equal(resolve(actor("iso"), token("null"), config()).classification, "null");
+  assert.equal(resolve(actor(null), token(), config()).managed, false);
 });

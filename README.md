@@ -1,7 +1,7 @@
 # TRON Identity Rings
 
-**Testing release: 0.1.0-rc.4.** This is the fourth 0.1 release candidate, intended
-for a disposable test world. Read the [RC4 testing notes](docs/RELEASE-0.1.0-rc.4.md)
+**Testing release: 0.1.0-rc.5.** This is the fifth 0.1 release candidate, intended
+for a disposable test world. Read the [RC5 testing notes](docs/RELEASE-0.1.0-rc.5.md)
 before installing. It is not a verified stable release.
 
 Native Dynamic Token Ring style and campaign classifications for **Foundry v14**
@@ -12,6 +12,10 @@ WebGL2 test of the custom ring function are provided. The manifest deliberately 
 no `verified` version. Use a test world and the [manual checklist](docs/MANUAL-TESTS.md).
 
 ## Installation through Foundry
+
+If you already use the testing channel, open **Add-on Modules** in Foundry Setup
+and update **TRON Identity Rings**. For existing tokens, see the
+[upgrade steps](docs/RELEASE-0.1.0-rc.5.md#upgrading-existing-worlds).
 
 In Foundry Setup, open **Add-on Modules → Install Module** and paste this into
 **Manifest URL**:
@@ -27,7 +31,7 @@ Back up the world first; this does not require deleting the world.
 
 ## Manual installation
 
-1. Extract `tron-identity-rings-0.1.0-rc.4.zip` into Foundry's user-data `Data/modules` folder,
+1. Extract `tron-identity-rings-0.1.0-rc.5.zip` into Foundry's user-data `Data/modules` folder,
    resulting in `Data/modules/tron-identity-rings/module.json`.
 2. Enable **TRON Identity Rings** in a v14 / `sf2e` 1.6.1+ test world.
 3. In core world settings, choose **TRON Identity Rings** as the Dynamic Token Ring
@@ -36,9 +40,9 @@ Back up the world first; this does not require deleting the world.
 4. Open a PC/NPC sheet and use **TRON Classification** in its header. Set a
    classification; then place a token. Use the GM bulk preview for existing tokens.
 
-The `manifest` URL tracks the testing channel on main. The `download` URL targets
-the ZIP committed to its exact release tag, so installation works independently
-of when GitHub Actions creates a Releases entry. Release assets contain the same ZIP.
+The `manifest` URL tracks the testing channel on main. RC5 downloads its ZIP
+from the dedicated `v0.1.0-rc.5-release` branch. Keep that branch unchanged
+so installations continue to receive the tested archive.
 The system release declares Foundry minimum 14.361 / verified 14.369 / maximum 14;
 those are **system declarations**, not this module's runtime verification.
 
@@ -94,14 +98,31 @@ steady when their resolved appearance is unmanaged.
 
 | Classification key | Campaign classification | Default color |
 | --- | --- | --- |
-| `protector` | User-loyal / protector | Blue `#28aaff` |
-| `loyalist` | Rogue-authority loyalist | Red `#ff3038` |
-| `search` | Search program / hacker / architect | Yellow `#ffe43b` |
-| `corrupted` | Corrupted / repurposed program | Orange `#ff8b26` |
-| `iso` | ISO | White `#ffffff` |
-| `military` | Military / defense | Green `#48ed69` |
-| `outland` | Outland / healthcare | Teal `#25dfcf` |
-| `utility` | Utility / information handler | Purple `#b16bff` |
+| `loyalist` | Programs loyal to CLU or the MCP | Red `#ff3038` |
+| `corrupted` | CLU himself and reprogrammed programs | Orange `#ff8b26` |
+| `search` | Search engines, researchers, hackers and administrators | Yellow `#ffe43b` |
+| `military` | Military, medical and technical programs | Green `#48ed69` |
+| `protector` | Default User-created and User-loyal programs | Blue `#28aaff` |
+| `utility` | System utilities and data pushers | Indigo `#503aff` |
+| `entertainment` | Art and entertainment programs | Violet `#c643ff` |
+| `iso` | ISOs and Users | White `#ffffff` |
+| `null` | Nulls and zombie programs | Black `#080808` |
+
+### Upgrading existing worlds
+
+In **TRON bulk classification → Preview and apply**, keep existing classifications.
+Select affected templates and scene tokens, then apply their appearance. Review
+independent unlinked copies separately. The module reads old outland/healthcare
+flags, rules and fallbacks as green. Review former outland-only NPCs individually
+because the previous flag did not distinguish them from medics. Utility programs
+move to indigo. Custom palette values on retained keys survive except the old
+default purple on utility and the previously suggested teal on military. The new
+policy omits the retired outland key. No document is rewritten on activation.
+
+Assign CLU and actual Users explicitly if old flags grouped them with their
+followers or creations. No names are parsed. The black preset uses a dark center
+with thin pulsing silver edges. Foundry friendly/neutral/hostile disposition stays
+independent from these campaign colors.
 
 Actor/token choices use `flags.tron-identity-rings.classification`; the application
 marker uses `flags.tron-identity-rings.managed`. No Starfinder schema changes.
@@ -112,8 +133,7 @@ actor templates explicitly, then duplicate/export them.
 ## Configurable rules, priority and palette
 
 GM: Module Settings → **TRON Classification and palette**. A validated JSON editor
-shows the ordered priority list. All eight palette entries are editable; swap
-`military` and `outland` colors to reverse green and teal.
+shows the ordered priority list. All nine palette entries are editable.
 
 Rules start empty: system data does not establish TRON allegiance. Use explicit
 templates instead of guessing. Supported exact, case-sensitive match sources:
@@ -185,7 +205,7 @@ npm run check
 npm run package
 ```
 
-`dist/tron-identity-rings-0.1.0-rc.3.zip` includes the module directory and required
+`dist/tron-identity-rings-0.1.0-rc.5.zip` includes the module directory and required
 resources. The unversioned ZIP is an identical convenience copy. `dist/SHA256SUMS`
 checksums the versioned ZIP and standalone manifest. Tagged release candidates run
 tests in GitHub Actions before a GitHub prerelease is published.
@@ -197,7 +217,7 @@ Uploaded ZIP scripts are never executed.
 `docs/webgl-results.json` with artifact hashes. It uses a temporary local HTTP
 server and closes it afterward; it is not a Foundry service or preview.
 
-31 Node policy/controller/source/registration-contract tests cover precedence,
+34 Node policy/controller/source/registration-contract tests cover precedence,
 conflicts, opt-outs, fallback, serialization, updates, creation, synthetic scope,
 GM election, idempotence, pulse math, and shader compatibility rejection. The native
 registration contract test uses a mocked core shader; it does not validate a real
