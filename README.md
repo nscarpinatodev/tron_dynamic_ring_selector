@@ -5,7 +5,10 @@ for a disposable test world. Read the [RC5 testing notes](docs/RELEASE-0.1.0-rc.
 before installing. It is not a verified stable release.
 
 Native Dynamic Token Ring style and campaign classifications for **Foundry v14**
-with **Starfinder Second Edition `sf2e` 1.6.1 or later**. No additional module dependencies.
+with **Starfinder Second Edition `sf2e` 1.6.1 or later**. Requires
+[Scorpious187's Module Library](https://github.com/nscarpinatodev/scorpious187s-lib)
+0.3.0 or later for update notifications; Foundry offers to install it with this
+module. No other module dependencies.
 
 **In-game integration has not been tested.** Policy/controller tests and a standalone
 WebGL2 test of the custom ring function are provided. The manifest deliberately has

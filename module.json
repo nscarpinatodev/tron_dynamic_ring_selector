@@ -17,11 +17,22 @@
           "verified": "1.7.2"
         }
       }
+    ],
+    "requires": [
+      {
+        "id": "scorpious187s-lib",
+        "type": "module",
+        "manifest": "https://github.com/nscarpinatodev/scorpious187s-lib/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "0.3.0"
+        }
+      }
     ]
   },
   "authors": [
     {
-      "name": "TRON Identity Rings contributors"
+      "name": "TRON Identity Rings contributors",
+      "url": "https://github.com/nscarpinatodev"
     }
   ],
   "esmodules": [
