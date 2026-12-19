@@ -1,8 +1,8 @@
 {
   "id": "tron-identity-rings",
-  "title": "TRON Identity Rings \u2014 0.1 RC5",
+  "title": "TRON Identity Rings \u2014 0.1 RC6",
   "description": "Native TRON identity-disc style with illumination-only pulse and explicit, rule-based actor classifications. Foundry canvas integration requires manual validation; not marked verified.",
-  "version": "0.1.0-rc.5",
+  "version": "0.1.0-rc.6",
   "compatibility": {
     "minimum": "14.361",
     "maximum": "14"
@@ -17,11 +17,22 @@
           "verified": "1.7.2"
         }
       }
+    ],
+    "requires": [
+      {
+        "id": "scorpious187s-lib",
+        "type": "module",
+        "manifest": "https://github.com/nscarpinatodev/scorpious187s-lib/releases/latest/download/module.json",
+        "compatibility": {
+          "minimum": "0.3.0"
+        }
+      }
     ]
   },
   "authors": [
     {
-      "name": "TRON Identity Rings contributors"
+      "name": "TRON Identity Rings contributors",
+      "url": "https://github.com/nscarpinatodev"
     }
   ],
   "esmodules": [
@@ -39,5 +50,5 @@
   ],
   "url": "https://github.com/nscarpinatodev/tron_dynamic_ring_selector",
   "manifest": "https://raw.githubusercontent.com/nscarpinatodev/tron_dynamic_ring_selector/main/module.json",
-  "download": "https://raw.githubusercontent.com/nscarpinatodev/tron_dynamic_ring_selector/refs/heads/v0.1.0-rc.5-release/dist/tron-identity-rings-0.1.0-rc.5.zip"
+  "download": "https://github.com/nscarpinatodev/tron_dynamic_ring_selector/raw/refs/tags/v0.1.0-rc.6/dist/tron-identity-rings-0.1.0-rc.6.zip"
 }

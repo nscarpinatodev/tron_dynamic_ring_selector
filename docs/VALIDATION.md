@@ -1,3 +1,10 @@
+# RC6 validation
+
+RC6 changes only the manifest and documentation: it adds a required module and an
+author URL. 34 Node tests, five Python manifest tests and all five runtime syntax
+checks passed. The shader, atlas and spritesheet are byte-identical to RC5, so the
+RC5 evidence below still applies. Nothing was run inside Foundry.
+
 # RC5 validation
 
 34 Node tests, four Python manifest tests and all five runtime syntax checks passed.
