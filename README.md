@@ -1,7 +1,7 @@
 # TRON Identity Rings
 
-**Testing release: 0.1.0-rc.5.** This is the fifth 0.1 release candidate, intended
-for a disposable test world. Read the [RC5 testing notes](docs/RELEASE-0.1.0-rc.5.md)
+**Testing release: 0.1.0-rc.6.** This is the sixth 0.1 release candidate, intended
+for a disposable test world. Read the [RC6 testing notes](docs/RELEASE-0.1.0-rc.6.md)
 before installing. It is not a verified stable release.
 
 Native Dynamic Token Ring style and campaign classifications for **Foundry v14**
@@ -17,8 +17,9 @@ no `verified` version. Use a test world and the [manual checklist](docs/MANUAL-T
 ## Installation through Foundry
 
 If you already use the testing channel, open **Add-on Modules** in Foundry Setup
-and update **TRON Identity Rings**. For existing tokens, see the
-[upgrade steps](docs/RELEASE-0.1.0-rc.5.md#upgrading-existing-worlds).
+and update **TRON Identity Rings**. When coming from RC4 or earlier, see the
+RC5 [upgrade steps](docs/RELEASE-0.1.0-rc.5.md#upgrading-existing-worlds) for
+existing tokens.
 
 In Foundry Setup, open **Add-on Modules → Install Module** and paste this into
 **Manifest URL**:
@@ -34,18 +35,20 @@ Back up the world first; this does not require deleting the world.
 
 ## Manual installation
 
-1. Extract `tron-identity-rings-0.1.0-rc.5.zip` into Foundry's user-data `Data/modules` folder,
+1. Extract `tron-identity-rings-0.1.0-rc.6.zip` into Foundry's user-data `Data/modules` folder,
    resulting in `Data/modules/tron-identity-rings/module.json`.
-2. Enable **TRON Identity Rings** in a v14 / `sf2e` 1.6.1+ test world.
+2. Install [Scorpious187's Module Library](https://github.com/nscarpinatodev/scorpious187s-lib)
+   too; a manual install does not fetch it. Enable **TRON Identity Rings** in a
+   v14 / `sf2e` 1.6.1+ test world.
 3. In core world settings, choose **TRON Identity Rings** as the Dynamic Token Ring
    style. Reload if core settings request it. Activation does not select the style
    or migrate existing actors/tokens.
 4. Open a PC/NPC sheet and use **TRON Classification** in its header. Set a
    classification; then place a token. Use the GM bulk preview for existing tokens.
 
-The `manifest` URL tracks the testing channel on main. RC5 downloads its ZIP
-from the dedicated `v0.1.0-rc.5-release` branch. Keep that branch unchanged
-so installations continue to receive the tested archive.
+The `manifest` URL tracks the testing channel on main. RC6 downloads its ZIP
+from the `v0.1.0-rc.6` tag. RC5 downloaded its ZIP from the dedicated
+`v0.1.0-rc.5-release` branch; keep that branch unchanged.
 The system release declares Foundry minimum 14.361 / verified 14.369 / maximum 14;
 those are **system declarations**, not this module's runtime verification.
 
@@ -208,7 +211,7 @@ npm run check
 npm run package
 ```
 
-`dist/tron-identity-rings-0.1.0-rc.5.zip` includes the module directory and required
+`dist/tron-identity-rings-0.1.0-rc.6.zip` includes the module directory and required
 resources. The unversioned ZIP is an identical convenience copy. `dist/SHA256SUMS`
 checksums the versioned ZIP and standalone manifest. Tagged release candidates run
 tests in GitHub Actions before a GitHub prerelease is published.
